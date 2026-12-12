@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵译 AI - 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="logo">译</div>
+      <div>
+        <h1>灵译 AI</h1>
+        <p>选择 AI 服务商，配置模型与翻译偏好</p>
+      </div>
+    </header>
+
+    <form id="settings-form" class="card">
+      <div class="section-title">API 连接配置</div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="provider">AI 服务商预设</label>
+          <select id="provider"></select>
+        </div>
+        <div class="field">
+          <label for="api-format">API 协议格式</label>
+          <select id="api-format">
+            <option value="openai">OpenAI 兼容 · Chat Completions</option>
+            <option value="anthropic">Anthropic · Messages</option>
+            <option value="gemini">Gemini · Generate Content</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="base-url">API 接口地址（Base URL）</label>
+        <input type="text" id="base-url" spellcheck="false" placeholder="https://api.example.com/v1" />
+        <p class="hint">密钥保存在本机。测试和翻译时会向此地址发送请求，请仅使用可信接口。</p>
+      </div>
+
+      <div class="field">
+        <label for="api-key"><span id="key-label">API Key</span> <span id="key-required" class="req">*</span></label>
+        <div class="input-row">
+          <input
+            type="password"
+            id="api-key"
+            aria-describedby="key-hint"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button type="button" class="secondary-btn" id="toggle-key">显示</button>
+        </div>
+        <p class="hint" id="key-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="model">使用模型</label>
+        <input type="text" id="model" list="model-suggestions" placeholder="输入模型 ID 或选择下方推荐模型" spellcheck="false" autocomplete="off" />
+        <datalist id="model-suggestions"></datalist>
+        <div class="model-chips" id="model-chips" role="group" aria-label="推荐模型"></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-title">翻译偏好</div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="target-lang">默认目标语言</label>
+          <select id="target-lang">
+            <option value="auto-zh">智能互译（外语/多语混排译中文，纯中文译英文）</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="style">翻译风格</label>
+          <select id="style">
+            <option value="natural">自然流畅（推荐）</option>
+            <option value="academic">学术严谨（论文 / 技术文档）</option>
+            <option value="concise">简洁直译</option>
+            <option value="custom">自定义提示词</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="custom-prompt-wrap" hidden>
+        <label for="custom-prompt">自定义翻译要求</label>
+        <textarea
+          id="custom-prompt"
+          rows="3"
+          placeholder="例如：请保留英文专业术语并在括号中标注原文，语气偏技术博客风格。"
+        ></textarea>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="page-mode">网页翻译模式</label>
+          <select id="page-mode">
+            <option value="replace">直接替换原文（推荐）</option>
+            <option value="bilingual">双语对照（原文下方显示译文）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="scenario">默认情景模式</label>
+          <select id="scenario">
+            <option value="auto">智能情景（自动识别当前网页语境）</option>
+            <option value="tech">编程与技术文档</option>
+            <option value="social">社交媒体 / 评论区</option>
+            <option value="academic">学术论文 / 科研文献</option>
+            <option value="business">商务 / 金融 / 资讯</option>
+            <option value="acg">游戏 / 动漫 / 二次元</option>
+            <option value="ecommerce">跨境电商 / 商品购物</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="enable-selection" checked />
+        <span>在网页上划词选中文本时，自动显示悬浮翻译图标</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="auto-translate-page" />
+        <span>打开新网页时自动直接翻译（开启后将自动消耗 API 额度）</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary-btn" id="test-btn">测试 API 连接</button>
+        <button type="submit" class="primary-btn" id="save-btn">保存设置</button>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" hidden></div>
+    </form>
+
+    <section class="tips card">
+      <div class="section-title">快捷使用方式</div>
+      <ul>
+        <li><strong>划词翻译</strong>：在任意网页选中文字，点击浮现的蓝色翻译图标即可流式查看译文。</li>
+        <li><strong>右键菜单</strong>：选中文字后右键选择「使用灵译 AI 翻译」。</li>
+        <li><strong>整页直接翻译</strong>：按快捷键 <code>Alt + T</code>、右键选择「灵译 AI 直接翻译当前网页」，或在插件弹窗中点击「直接翻译当前网页」。</li>
+      </ul>
+    </section>
+  </main>
+  <script src="api-settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
